@@ -49,8 +49,8 @@ Me enfoco en crear aplicaciones web y móviles funcionales, limpias y pensadas p
 ### 📊 Mi actividad
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=ruizjuand0224-dev&show_icons=true&theme=dracula&hide_border=true" height="160" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ruizjuand0224-dev&layout=compact&theme=dracula&hide_border=true" height="160" />
+  <img src="assets/stats.svg" height="160" />
+  <img src="assets/langs.svg" height="160" />
 </p>
 
 ---
