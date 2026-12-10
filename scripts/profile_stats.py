@@ -3,7 +3,6 @@ import os
 
 USERNAME = "ruizjuand0224-dev"
 
-# 1. Datos del usuario
 user = requests.get(f"https://api.github.com/users/{USERNAME}").json()
 repos = requests.get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100").json()
 
@@ -12,7 +11,16 @@ followers = user.get("followers", 0)
 following = user.get("following", 0)
 public_repos = user.get("public_repos", 0)
 
-# 2. Lenguajes
+# Colores por lenguaje
+COLORS = {
+    "JavaScript": "#f1e05a",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Python": "#3572A5",
+    "Java": "#b07219",
+    "TypeScript": "#2b7489",
+}
+
 langs = {}
 for r in repos:
     if r.get("language"):
@@ -23,18 +31,67 @@ total = sum(langs.values()) or 1
 
 os.makedirs("assets", exist_ok=True)
 
-# 3. Tarjeta de Estadísticas
+# TARJETA 1 - ESTADISTICAS BONITA
+svg_stats = f'''<svg width="400" height="190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0b2e"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a7cf0"/>
+      <stop offset="100%" stop-color="#ff6b9d"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="190" rx="16" fill="url(#bg)" stroke="#8a7cf0" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="24" y="38" fill="#fff" font-size="19" font-weight="bold" font-family="Segoe UI, Arial">Estadísticas de GitHub</text>
+  <text x="24" y="58" fill="#8a7cf0" font-size="12" font-family="Arial">@{USERNAME}</text>
+  
+  <rect x="24" y="75" width="165" height="48" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="38" y="95" font-size="20">⭐</text>
+  <text x="68" y="94" fill="#fff" font-size="20" font-weight="bold" font-family="Arial">{stars}</text>
+  <text x="68" y="112" fill="#a0a0b0" font-size="11" font-family="Arial">Stars ganadas</text>
+
+  <rect x="211" y="75" width="165" height="48" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="225" y="95" font-size="20">👥</text>
+  <text x="255" y="94" fill="#fff" font-size="20" font-weight="bold" font-family="Arial">{followers}</text>
+  <text x="255" y="112" fill="#a0a0b0" font-size="11" font-family="Arial">Seguidores</text>
+
+  <rect x="24" y="135" width="165" height="38" rx="10" fill="url(#bar)" fill-opacity="0.9"/>
+  <text x="38" y="159" fill="#fff" font-size="13" font-weight="bold" font-family="Arial">📦 {public_repos} Repositorios</text>
+
+  <rect x="211" y="135" width="165" height="38" rx="10" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="225" y="159" fill="#fff" font-size="13" font-family="Arial">👀 {following} Siguiendo</text>
+</svg>'''
+
+# TARJETA 2 - LENGUAJES BONITA
 bars = ""
-y = 90
+y = 72
 for lang, count in top_langs:
     pct = int(count / total * 100)
-    bars += f'<text x="20" y="{y}" fill="#fff" font-size="14" font-family="Arial">{lang}</text><text x="280" y="{y}" fill="#8a7cf0" font-size="14" font-family="Arial" text-anchor="end">{pct}%</text><rect x="20" y="{y+8}" width="260" height="8" rx="4" fill="#2d2d3d"/><rect x="20" y="{y+8}" width="{int(260*pct/100)}" height="8" rx="4" fill="#8a7cf0"/>'
-    y += 40
+    color = COLORS.get(lang, "#8a7cf0")
+    bars += f'''
+    <circle cx="34" cy="{y}" r="6" fill="{color}"/>
+    <text x="48" y="{y+4}" fill="#fff" font-size="13" font-weight="600" font-family="Arial">{lang}</text>
+    <text x="356" y="{y+4}" fill="#8a7cf0" font-size="13" font-weight="bold" font-family="Arial" text-anchor="end">{pct}%</text>
+    <rect x="24" y="{y+10}" width="332" height="7" rx="10" fill="#2d2d3d"/>
+    <rect x="24" y="{y+10}" width="{int(332*pct/100)}" height="7" rx="10" fill="{color}"/>
+    '''
+    y += 38
 
-svg_stats = f'''<svg width="400" height="180" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="180" rx="12" fill="#0d1117"/><text x="20" y="35" fill="#8a7cf0" font-size="18" font-weight="bold" font-family="Arial">Estadísticas de GitHub</text><text x="20" y="65" fill="#fff" font-size="14" font-family="Arial">⭐ {stars} Stars  •  👥 {followers} Seguidores</text><text x="20" y="90" fill="#fff" font-size="14" font-family="Arial">📦 {public_repos} Repos  •  👤 {following} Siguiendo</text><text x="20" y="120" fill="#fff" font-size="14" font-family="Arial">🚀 {USERNAME}</text></svg>'''
-
-svg_langs = f'''<svg width="400" height="230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" rx="12" fill="#0d1117"/><text x="20" y="35" fill="#8a7cf0" font-size="18" font-weight="bold" font-family="Arial">Lenguajes más utilizados</text>{bars}</svg>'''
+svg_langs = f'''<svg width="400" height="230" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a0b2e"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="230" rx="16" fill="url(#bg2)" stroke="#8a7cf0" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="24" y="38" fill="#fff" font-size="19" font-weight="bold" font-family="Segoe UI, Arial">Lenguajes más utilizados</text>
+  <text x="24" y="58" fill="#8a7cf0" font-size="12" font-family="Arial">En lo que más programas</text>
+  {bars}
+</svg>'''
 
 open("assets/stats.svg", "w", encoding="utf-8").write(svg_stats)
 open("assets/langs.svg", "w", encoding="utf-8").write(svg_langs)
-print("Listo!")
+print("Listo bonito!")
