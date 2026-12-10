@@ -58,7 +58,7 @@ Me enfoco en crear aplicaciones web y móviles funcionales, limpias y pensadas p
 ### 🐍 Mis contribuciones
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ruizjuand0224-dev/ruizjuand0224-dev/output/github-contribution-grid-snake.svg" alt="snake" />
+  <img src="https://raw.githubusercontent.com/ruizjuand0224-dev/ruizjuand0224-dev/output/github-contribution-grid-snake-dark.svg" />
 </p>
 
 <p align="center">
